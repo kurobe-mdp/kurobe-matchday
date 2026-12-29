@@ -60,6 +60,10 @@ h1,h2,h3,p,figure{margin:0}
 .player-card .who{display:flex;align-items:center;gap:2.5mm}
 .player-avatar{display:none;flex-shrink:0;width:17mm;height:21mm;object-fit:cover;object-position:top}
 .player-card .position{font-size:8pt;color:var(--muted)}
+.player-card .player-name{display:flex;align-items:center;gap:1.6mm;flex-wrap:wrap}
+.player-card .jersey-number{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;min-width:8mm;padding:.65mm 1.3mm;border-radius:1mm;background:var(--blue-deep);color:#fff;font:800 9pt/1.2 Arial,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.player-card.away .jersey-number{background:var(--away)}
+
 .footer{display:flex;justify-content:space-between;align-items:center;gap:3mm;border-top:1px solid var(--line);box-shadow:inset 0 2px 0 -1px var(--pink);padding-top:2mm;margin-top:auto;color:var(--muted);font-size:7.5pt;line-height:1.45}
 .footer b{color:var(--navy)}
 /* Page 2 */
@@ -312,6 +316,7 @@ h1,h2,h3,p,figure{margin:0}
       "intro": "黒部の持ち味は、相手の攻撃を止め、拾って得点につなげる粘り強さ。第10節までの対アタック直接得点率はリーグトップ。ラリーが続いた場面でも高い取得率を誇る。初回攻撃で取り切る力を高め、持ち味の守備につなげたい。",
       "player": {
         "name": "山口 真季",
+        "number": "10",
         "position": "MB",
         "photo": "",
         "text": "第10節までにブロック得点62本。ネット際で黒部の守備を支えるミドルブロッカー。愛知の中央とサイドの攻撃にどう対応し、ブロックから後方の守備へつなげるかに注目したい。"
@@ -327,6 +332,7 @@ h1,h2,h3,p,figure{margin:0}
       "intro": "安定したサーブレシーブを起点に、中央攻撃とサイドを織り交ぜる愛知。初回攻撃でラリーを取り切る力は黒部を上回る。ブロックを含むネット際の守備も強みで、攻守のバランスが光る。",
       "player": {
         "name": "佐藤 彩乃",
+        "number": "8",
         "position": "S",
         "photo": "",
         "text": "第10節までに77セット出場。愛知の攻撃を組み立てるセッター。中央と後衛の攻撃をどう使い分けるかが見どころ。2023シーズンまで在籍したKUROBEで一緒にプレーした山口、安田らとの対決にも注目！"
@@ -510,7 +516,12 @@ D.teams.forEach((t,i)=>{
  card.append(head,town,rec,E("p",null,t.intro));document.querySelector("#teamCards").append(card);
  const p=E("article","player-card"+cls),who=E("div","who"),img=E("img","player-avatar"),info=E("div");
  img.alt=t.player.name;addImage(img,t.player.photo);
- info.append(E("div","position",t.short+" ／ "+t.player.position),E("h3",null,t.player.name));who.append(img,info);p.append(who,E("p",null,t.player.text));document.querySelector("#playerCards").append(p);
+ const nameRow=E("h3","player-name");
+ if(t.player.number!==undefined && t.player.number!==null && String(t.player.number).trim()!==""){
+  const number=E("span","jersey-number","#"+String(t.player.number).trim());number.setAttribute("aria-label","背番号 "+String(t.player.number).trim());nameRow.append(number);
+ }
+ nameRow.append(E("span",null,t.player.name));
+ info.append(E("div","position",t.short+" ／ "+t.player.position),nameRow);who.append(img,info);p.append(who,E("p",null,t.player.text));document.querySelector("#playerCards").append(p);
 });
 D.metrics.forEach(row=>{const tr=E("tr");row.forEach(v=>tr.append(E("td",null,v)));document.querySelector("#metrics").append(tr);});
 D.points.forEach((p,i)=>{const li=E("li"),content=E("div");content.append(E("h3",null,p.title),E("p",null,p.text));li.append(E("span","number",String(i+1)),content);document.querySelector("#watchPoints").append(li);});
